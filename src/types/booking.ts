@@ -10,6 +10,8 @@ export type PaymentMethod = 'onsite' | 'online'
 
 export type PaymentStatus = 'unpaid' | 'submitted' | 'paid' | 'rejected'
 
+import type { Payment } from './payment'
+
 export interface Quote {
   nights: number
   price_per_night: number
@@ -46,4 +48,15 @@ export interface Booking {
   checked_in_at: string | null
   checked_out_at: string | null
   properties: BookingProperty | null
+  payments: Payment[]
+}
+
+export interface GuestContact {
+  full_name: string | null
+  email: string
+  phone: string | null
+}
+
+export interface StaffBooking extends Booking {
+  profiles: GuestContact | null
 }

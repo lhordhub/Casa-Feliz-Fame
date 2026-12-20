@@ -1,5 +1,6 @@
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
+import PaymentSection from '../../components/payment/PaymentSection'
 import { PaymentBadge, StatusBadge } from '../../components/BookingBadges'
 import DashboardShell from '../../components/DashboardShell'
 import Button from '../../components/ui/Button'
@@ -29,7 +30,15 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
   )
 }
 
-function Details({ booking, justBooked }: { booking: Booking; justBooked: boolean }) {
+function Details({
+  booking,
+  justBooked,
+  onChanged,
+}: {
+  booking: Booking
+  justBooked: boolean
+  onChanged: () => void
+}) {
   const { profile } = useAuth()
   const property = booking.properties
   const zone = property?.timezone ?? 'Asia/Manila'
@@ -41,8 +50,7 @@ function Details({ booking, justBooked }: { booking: Booking; justBooked: boolea
         <FormAlert tone="success">
           Reservation requested. Your booking reference is <strong>{booking.reference}</strong>. The
           host will review it shortly.
-          {booking.payment_method === 'online' &&
-            ' Online payment instructions will appear here once payments are enabled.'}
+          {booking.payment_method === 'online' && ' Complete your online payment below.'}
         </FormAlert>
       )}
 
@@ -91,6 +99,8 @@ function Details({ booking, justBooked }: { booking: Booking; justBooked: boolea
           <Row label="Checked out">{stamp(booking.checked_out_at)}</Row>
         </Card>
       </div>
+
+      <PaymentSection booking={booking} onChanged={onChanged} />
     </div>
   )
 }
@@ -99,7 +109,8 @@ export default function BookingDetails() {
   const { id = '' } = useParams()
   const location = useLocation()
   const justBooked = Boolean((location.state as { justBooked?: boolean } | null)?.justBooked)
-  const load = useCallback(() => fetchBooking(id), [id])
+  const [version, setVersion] = useState(0)
+  const load = useCallback(() => fetchBooking(id).then((value) => ({ value, version })), [id, version])
   const state = useAsync(load)
 
   return (
@@ -121,13 +132,17 @@ export default function BookingDetails() {
           </Button>
         </div>
       )}
-      {state.status === 'ready' && !state.data && (
+      {state.status === 'ready' && !state.data.value && (
         <div className="max-w-lg">
           <FormAlert>We could not find that booking.</FormAlert>
         </div>
       )}
-      {state.status === 'ready' && state.data && (
-        <Details booking={state.data} justBooked={justBooked} />
+      {state.status === 'ready' && state.data.value && (
+        <Details
+          booking={state.data.value}
+          justBooked={justBooked}
+          onChanged={() => setVersion((current) => current + 1)}
+        />
       )}
     </DashboardShell>
   )
