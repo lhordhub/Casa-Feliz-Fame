@@ -6,9 +6,17 @@
   --color-charcoal: #343A36;
   --color-champagne: #D8C3A5;
   --color-eucalyptus: #C9D5C5;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--color-ivory);
   color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }

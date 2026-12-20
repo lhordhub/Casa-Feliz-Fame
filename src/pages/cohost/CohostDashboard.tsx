@@ -1,0 +1,21 @@
+import DashboardShell from '../../components/DashboardShell'
+import PasskeyCard from '../../components/PasskeyCard'
+import { useAuth } from '../../context/useAuth'
+
+export default function CohostDashboard() {
+  const { profile } = useAuth()
+
+  return (
+    <DashboardShell title="Co-host dashboard">
+      <div className="rounded-2xl border border-champagne bg-white/60 p-6">
+        <p className="text-sm text-charcoal/70">
+          Signed in as {profile?.email}. Booking approvals, payment verification and the QR
+          scanner are built in later steps.
+        </p>
+      </div>
+      <div className="mt-6">
+        <PasskeyCard />
+      </div>
+    </DashboardShell>
+  )
+}

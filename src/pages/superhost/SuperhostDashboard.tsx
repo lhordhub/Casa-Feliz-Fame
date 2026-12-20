@@ -1,0 +1,21 @@
+import DashboardShell from '../../components/DashboardShell'
+import PasskeyCard from '../../components/PasskeyCard'
+import { useAuth } from '../../context/useAuth'
+
+export default function SuperhostDashboard() {
+  const { profile } = useAuth()
+
+  return (
+    <DashboardShell title="Superhost dashboard">
+      <div className="rounded-2xl border border-champagne bg-white/60 p-6">
+        <p className="text-sm text-charcoal/70">
+          Signed in as {profile?.email}. Revenue, bookings, property and co-host management are
+          built in later steps.
+        </p>
+      </div>
+      <div className="mt-6">
+        <PasskeyCard />
+      </div>
+    </DashboardShell>
+  )
+}
