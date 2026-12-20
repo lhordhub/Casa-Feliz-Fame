@@ -1,12 +1,12 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
+import OnboardingRoute from './components/OnboardingRoute'
 import ProtectedRoute from './components/ProtectedRoute'
 import PublicOnlyRoute from './components/PublicOnlyRoute'
-import ForgotPassword from './pages/auth/ForgotPassword'
 import Login from './pages/auth/Login'
 import Register from './pages/auth/Register'
-import ResetPassword from './pages/auth/ResetPassword'
 import CohostDashboard from './pages/cohost/CohostDashboard'
 import GuestHome from './pages/guest/GuestHome'
+import Welcome from './pages/guest/Welcome'
 import HomePage from './pages/public/HomePage'
 import SuperhostDashboard from './pages/superhost/SuperhostDashboard'
 
@@ -32,14 +32,13 @@ export default function App() {
         }
       />
       <Route
-        path="/forgot-password"
+        path="/welcome"
         element={
-          <PublicOnlyRoute>
-            <ForgotPassword />
-          </PublicOnlyRoute>
+          <OnboardingRoute>
+            <Welcome />
+          </OnboardingRoute>
         }
       />
-      <Route path="/reset-password" element={<ResetPassword />} />
 
       <Route
         path="/guest"

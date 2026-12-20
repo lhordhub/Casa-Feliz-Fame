@@ -1,6 +1,8 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const PHONE_PATTERN = /^\+?[0-9\s-]{7,15}$/
 
+const USERNAME_PATTERN = /^[a-z0-9_]{3,20}$/
+
 export const MIN_PASSWORD_LENGTH = 6
 
 export function validateFullName(value: string) {
@@ -21,6 +23,13 @@ export function validatePhone(value: string) {
   const phone = value.trim()
   if (!phone) return null
   if (!PHONE_PATTERN.test(phone)) return 'Enter a valid phone number'
+  return null
+}
+
+export function validateUsername(value: string) {
+  const name = value.trim().toLowerCase()
+  if (!name) return 'Username is required'
+  if (!USERNAME_PATTERN.test(name)) return 'Use 3-20 characters: letters, numbers or underscore'
   return null
 }
 

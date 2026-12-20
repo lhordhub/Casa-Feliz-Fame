@@ -1,49 +1,62 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Session } from '@supabase/supabase-js'
+import { passkeysSupported } from '../lib/passkey'
 import { supabase } from '../lib/supabase'
 import type { Profile } from '../types/auth'
 import { AuthContext } from './auth-context'
 
-const PROFILE_COLUMNS = 'id, email, full_name, phone, role, is_active'
+const PROFILE_COLUMNS = 'id, email, username, full_name, phone, role, is_active'
 
 interface ProfileState {
   userId: string
   profile: Profile | null
+  hasPasskey: boolean
 }
 
 interface ProfileResult {
   profile: Profile | null
+  hasPasskey: boolean
   notice: string | null
   signOut: boolean
 }
 
 async function fetchProfile(id: string): Promise<ProfileResult> {
-  const { data, error } = await supabase
-    .from('profiles')
-    .select(PROFILE_COLUMNS)
-    .eq('id', id)
-    .maybeSingle()
+  const [profileResult, passkeyResult] = await Promise.all([
+    supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', id).maybeSingle(),
+    supabase.from('passkeys').select('id', { count: 'exact', head: true }),
+  ])
 
-  if (error) {
-    return { profile: null, notice: 'We could not load your account. Please try again.', signOut: false }
+  if (profileResult.error) {
+    return {
+      profile: null,
+      hasPasskey: false,
+      notice: 'We could not load your account. Please try again.',
+      signOut: false,
+    }
   }
 
-  const profile = data as Profile | null
+  const profile = profileResult.data as Profile | null
 
   if (!profile) {
-    return { profile: null, notice: 'We could not find your account.', signOut: true }
+    return {
+      profile: null,
+      hasPasskey: false,
+      notice: 'We could not find your account.',
+      signOut: true,
+    }
   }
 
   if (!profile.is_active) {
     return {
       profile: null,
+      hasPasskey: false,
       notice: 'Your account has been deactivated. Please contact the property owner.',
       signOut: true,
     }
   }
 
-  return { profile, notice: null, signOut: false }
+  return { profile, hasPasskey: (passkeyResult.count ?? 0) > 0, notice: null, signOut: false }
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -69,7 +82,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const userId = session?.user.id ?? null
 
   const applyResult = useCallback((id: string, result: ProfileResult) => {
-    setProfileState({ userId: id, profile: result.profile })
+    setProfileState({ userId: id, profile: result.profile, hasPasskey: result.hasPasskey })
     if (result.notice) setNotice(result.notice)
     if (result.signOut) supabase.auth.signOut()
   }, [])
@@ -85,10 +98,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [userId, applyResult])
 
-  const profile =
-    profileState && profileState.userId === userId ? profileState.profile : null
-  const loading =
-    !sessionReady || (session !== null && profileState?.userId !== userId)
+  const current = profileState && profileState.userId === userId ? profileState : null
+  const profile = current?.profile ?? null
+  const hasPasskey = current?.hasPasskey ?? false
+  const loading = !sessionReady || (session !== null && profileState?.userId !== userId)
+
+  const needsOnboarding =
+    profile !== null &&
+    profile.role === 'guest' &&
+    (!profile.username || (passkeysSupported() && !hasPasskey))
 
   const signOut = useCallback(async () => {
     await supabase.auth.signOut()
@@ -102,7 +120,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ session, profile, loading, notice, clearNotice, signOut, refreshProfile }}
+      value={{
+        session,
+        profile,
+        hasPasskey,
+        needsOnboarding,
+        loading,
+        notice,
+        clearNotice,
+        signOut,
+        refreshProfile,
+      }}
     >
       {children}
     </AuthContext.Provider>

@@ -11,11 +11,13 @@ interface ProtectedRouteProps {
 }
 
 export default function ProtectedRoute({ allowedRoles, children }: ProtectedRouteProps) {
-  const { session, profile, loading } = useAuth()
+  const { session, profile, loading, needsOnboarding } = useAuth()
 
   if (loading) return <LoadingScreen />
 
   if (!session || !profile) return <Navigate to="/login" replace />
+
+  if (needsOnboarding) return <Navigate to="/welcome" replace />
 
   if (!allowedRoles.includes(profile.role)) {
     return <Navigate to={homePathFor(profile.role)} replace />

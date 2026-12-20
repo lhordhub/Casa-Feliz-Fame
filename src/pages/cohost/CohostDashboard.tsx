@@ -1,5 +1,6 @@
 import DashboardShell from '../../components/DashboardShell'
 import PasskeyCard from '../../components/PasskeyCard'
+import SignInDetailsCard from '../../components/SignInDetailsCard'
 import { useAuth } from '../../context/useAuth'
 
 export default function CohostDashboard() {
@@ -13,7 +14,8 @@ export default function CohostDashboard() {
           scanner are built in later steps.
         </p>
       </div>
-      <div className="mt-6">
+      <div className="mt-6 space-y-6">
+        <SignInDetailsCard />
         <PasskeyCard />
       </div>
     </DashboardShell>

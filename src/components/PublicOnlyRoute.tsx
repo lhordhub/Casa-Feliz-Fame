@@ -5,11 +5,13 @@ import { homePathFor } from '../lib/roles'
 import LoadingScreen from './LoadingScreen'
 
 export default function PublicOnlyRoute({ children }: { children: ReactNode }) {
-  const { session, profile, loading } = useAuth()
+  const { session, profile, loading, needsOnboarding } = useAuth()
 
   if (loading) return <LoadingScreen />
 
-  if (session && profile) return <Navigate to={homePathFor(profile.role)} replace />
+  if (session && profile) {
+    return <Navigate to={needsOnboarding ? '/welcome' : homePathFor(profile.role)} replace />
+  }
 
   return <>{children}</>
 }

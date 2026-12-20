@@ -10,8 +10,8 @@ import FormAlert from '../../components/ui/FormAlert'
 import PasswordField from '../../components/ui/PasswordField'
 import TextField from '../../components/ui/TextField'
 import { useAuth } from '../../context/useAuth'
+import { readFunctionError } from '../../lib/functions'
 import { supabase } from '../../lib/supabase'
-import { validateEmail } from '../../lib/validation'
 
 function readOAuthError() {
   const params = new URLSearchParams(window.location.search)
@@ -21,9 +21,9 @@ function readOAuthError() {
 
 export default function Login() {
   const { notice, clearNotice } = useAuth()
-  const [email, setEmail] = useState('')
+  const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-  const [emailError, setEmailError] = useState<string | null>(null)
+  const [usernameError, setUsernameError] = useState<string | null>(null)
   const [passwordError, setPasswordError] = useState<string | null>(null)
   const [formError, setFormError] = useState<string | null>(readOAuthError)
   const [loading, setLoading] = useState(false)
@@ -33,25 +33,32 @@ export default function Login() {
     clearNotice()
     setFormError(null)
 
-    const nextEmailError = validateEmail(email)
+    const nextUsernameError = username.trim() ? null : 'Username is required'
     const nextPasswordError = password ? null : 'Password is required'
-    setEmailError(nextEmailError)
+    setUsernameError(nextUsernameError)
     setPasswordError(nextPasswordError)
-    if (nextEmailError || nextPasswordError) return
+    if (nextUsernameError || nextPasswordError) return
 
     setLoading(true)
-    const { error } = await supabase.auth.signInWithPassword({
-      email: email.trim().toLowerCase(),
-      password,
+
+    const { data, error } = await supabase.functions.invoke('username-login', {
+      body: { username: username.trim(), password },
     })
 
-    if (error) {
+    if (error || !data?.access_token || !data?.refresh_token) {
       setLoading(false)
-      setFormError(
-        /not confirmed/i.test(error.message)
-          ? 'Please confirm your email address first. Check your inbox for the confirmation link.'
-          : 'Invalid email or password.',
-      )
+      setFormError(await readFunctionError(error, 'Invalid username or password'))
+      return
+    }
+
+    const { error: sessionError } = await supabase.auth.setSession({
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+    })
+
+    if (sessionError) {
+      setLoading(false)
+      setFormError('Invalid username or password')
     }
   }
 
@@ -73,13 +80,13 @@ export default function Login() {
         {formError && <FormAlert>{formError}</FormAlert>}
 
         <TextField
-          label="Email"
-          type="email"
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          error={emailError}
-          placeholder="you@example.com"
+          label="Username"
+          autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          error={usernameError}
         />
 
         <PasswordField
@@ -89,15 +96,6 @@ export default function Login() {
           onChange={(e) => setPassword(e.target.value)}
           error={passwordError}
         />
-
-        <div className="flex justify-end">
-          <Link
-            to="/forgot-password"
-            className="text-sm text-charcoal/70 underline underline-offset-4 hover:text-charcoal"
-          >
-            Forgot password?
-          </Link>
-        </div>
 
         <Button type="submit" loading={loading} className="w-full">
           Sign in
