@@ -1,15 +1,24 @@
 import { LogOut } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { NavLink } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import { roleLabel } from '../lib/roles'
 import BrandLogo from './BrandLogo'
 import Button from './ui/Button'
 
+export interface ShellNavItem {
+  to: string
+  label: string
+  end?: boolean
+}
+
 export default function DashboardShell({
   title,
+  nav,
   children,
 }: {
   title: string
+  nav?: ShellNavItem[]
   children: ReactNode
 }) {
   const { profile, signOut } = useAuth()
@@ -30,6 +39,29 @@ export default function DashboardShell({
             </Button>
           </div>
         </div>
+        {nav && nav.length > 0 && (
+          <nav
+            aria-label="Account"
+            className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 sm:px-6"
+          >
+            {nav.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'border-charcoal text-charcoal'
+                      : 'border-transparent text-charcoal/60 hover:text-charcoal'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+        )}
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
