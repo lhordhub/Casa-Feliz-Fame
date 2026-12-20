@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F7F4EC;
+  --color-sage: #A3B18A;
+  --color-charcoal: #343A36;
+  --color-champagne: #D8C3A5;
+  --color-eucalyptus: #C9D5C5;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+}
