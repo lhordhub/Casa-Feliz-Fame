@@ -12,6 +12,33 @@ export type PaymentStatus = 'unpaid' | 'submitted' | 'paid' | 'rejected'
 
 import type { Payment } from './payment'
 
+export type RefundStatus = 'requested' | 'processing' | 'completed' | 'declined'
+
+export interface CancellationRecord {
+  cancelled_at: string
+  reason: string | null
+  was_paid: boolean
+}
+
+export interface RefundRequest {
+  id: string
+  amount: number
+  refund_provider: string
+  account_name: string
+  account_number: string
+  status: RefundStatus
+  requested_at: string
+  processed_at: string | null
+  reference_number: string | null
+  notes: string | null
+}
+
+export interface QrToken {
+  token: string
+  used_at: string | null
+  revoked_at: string | null
+}
+
 export interface Quote {
   nights: number
   price_per_night: number
@@ -49,6 +76,9 @@ export interface Booking {
   checked_out_at: string | null
   properties: BookingProperty | null
   payments: Payment[]
+  cancellation_records?: CancellationRecord | CancellationRecord[] | null
+  refund_requests?: RefundRequest | RefundRequest[] | null
+  booking_qr_tokens?: QrToken | QrToken[] | null
 }
 
 export interface GuestContact {

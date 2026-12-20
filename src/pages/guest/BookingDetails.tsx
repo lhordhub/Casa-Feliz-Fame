@@ -1,5 +1,7 @@
 import { useCallback, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
+import CancelSection from '../../components/cancellation/CancelSection'
+import QrSection from '../../components/qr/QrSection'
 import PaymentSection from '../../components/payment/PaymentSection'
 import { PaymentBadge, StatusBadge } from '../../components/BookingBadges'
 import DashboardShell from '../../components/DashboardShell'
@@ -100,7 +102,9 @@ function Details({
         </Card>
       </div>
 
+      <QrSection booking={booking} />
       <PaymentSection booking={booking} onChanged={onChanged} />
+      <CancelSection booking={booking} onChanged={onChanged} />
     </div>
   )
 }

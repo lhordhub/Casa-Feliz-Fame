@@ -12,6 +12,7 @@ import Welcome from './pages/guest/Welcome'
 import BookingPage from './pages/public/BookingPage'
 import HomePage from './pages/public/HomePage'
 import PropertyPage from './pages/public/PropertyPage'
+import ScanCheckIn from './pages/staff/ScanCheckIn'
 import StaffBookings from './pages/staff/StaffBookings'
 import PaymentAccounts from './pages/superhost/PaymentAccounts'
 import SuperhostDashboard from './pages/superhost/SuperhostDashboard'
@@ -117,6 +118,23 @@ export default function App() {
         element={
           <ProtectedRoute allowedRoles={['co_host', 'superhost']}>
             <StaffBookings />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/superhost/scan"
+        element={
+          <ProtectedRoute allowedRoles={['superhost']}>
+            <ScanCheckIn />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/cohost/scan"
+        element={
+          <ProtectedRoute allowedRoles={['co_host', 'superhost']}>
+            <ScanCheckIn />
           </ProtectedRoute>
         }
       />

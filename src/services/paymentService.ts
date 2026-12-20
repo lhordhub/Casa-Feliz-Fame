@@ -13,7 +13,7 @@ const ALLOWED: Record<string, string> = {
 const ACCOUNT_COLUMNS = 'id, provider, account_name, account_number, qr_path, instructions, is_active, sort_order'
 
 const STAFF_BOOKING_COLUMNS =
-  'id, reference, check_in, check_out, guest_count, nights, price_per_night, cleaning_fee, service_fee, total_amount, payment_method, payment_status, status, created_at, approved_at, checked_in_at, checked_out_at, properties(name, timezone, checkin_time, checkout_time), payments(id, method, amount, provider, reference_number, proof_path, status, submitted_at, reviewed_at, rejection_reason), profiles!bookings_guest_id_fkey(full_name, email, phone)'
+  'id, reference, check_in, check_out, guest_count, nights, price_per_night, cleaning_fee, service_fee, total_amount, payment_method, payment_status, status, created_at, approved_at, checked_in_at, checked_out_at, properties(name, timezone, checkin_time, checkout_time), payments(id, method, amount, provider, reference_number, proof_path, status, submitted_at, reviewed_at, rejection_reason), cancellation_records(cancelled_at, reason, was_paid), refund_requests(id, amount, refund_provider, account_name, account_number, status, requested_at, processed_at, reference_number, notes), profiles!bookings_guest_id_fkey(full_name, email, phone)'
 
 const KNOWN_ERRORS = ['22023', '42501', '23505']
 
@@ -92,6 +92,21 @@ export async function reviewPayment(paymentId: string, approve: boolean, reason?
 export async function recordOnsitePayment(bookingId: string) {
   const { error } = await supabase.rpc('record_onsite_payment', { p_booking_id: bookingId })
   if (error) throw new Error(friendly(error, 'Could not record the payment. Please try again.'))
+}
+
+export async function processRefund(
+  refundId: string,
+  status: 'processing' | 'completed' | 'declined',
+  referenceNumber?: string,
+  notes?: string,
+) {
+  const { error } = await supabase.rpc('process_refund', {
+    p_refund_id: refundId,
+    p_status: status,
+    p_reference_number: referenceNumber ?? null,
+    p_notes: notes ?? null,
+  })
+  if (error) throw new Error(friendly(error, 'Could not update the refund. Please try again.'))
 }
 
 export interface AccountInput {

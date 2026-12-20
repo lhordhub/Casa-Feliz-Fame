@@ -4,7 +4,10 @@ import { PaymentBadge, StatusBadge } from '../BookingBadges'
 import Button from '../ui/Button'
 import FormAlert from '../ui/FormAlert'
 import { formatDate, formatDateTime, formatPeso, plural } from '../../lib/format'
-import { recordOnsitePayment, reviewBooking, reviewPayment } from '../../services/paymentService'
+import RefundStatus from '../cancellation/RefundStatus'
+import { checkOutBooking } from '../../services/checkinService'
+import { one } from '../../lib/relations'
+import { processRefund, recordOnsitePayment, reviewBooking, reviewPayment } from '../../services/paymentService'
 import type { StaffBooking } from '../../types/booking'
 import SignedImage from './SignedImage'
 
@@ -21,8 +24,13 @@ export default function StaffBookingCard({
   const [rejecting, setRejecting] = useState(false)
   const [reason, setReason] = useState('')
   const [showProof, setShowProof] = useState(false)
+  const [refundMode, setRefundMode] = useState<'complete' | 'decline' | null>(null)
+  const [refundText, setRefundText] = useState('')
+  const refund = one(booking.refund_requests)
+  const cancellation = one(booking.cancellation_records)
 
-  const submitted = booking.payments.find((payment) => payment.status === 'submitted')
+  const reviewable = ['pending', 'approved', 'checked_in'].includes(booking.status)
+  const submitted = reviewable ? booking.payments.find((payment) => payment.status === 'submitted') : undefined
   const canCollectOnsite =
     booking.payment_method === 'onsite' && booking.status === 'approved' && booking.payment_status === 'unpaid'
 
@@ -33,6 +41,8 @@ export default function StaffBookingCard({
       await action()
       setRejecting(false)
       setReason('')
+      setRefundMode(null)
+      setRefundText('')
       onChanged()
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Something went wrong. Please try again.')
@@ -133,9 +143,78 @@ export default function StaffBookingCard({
         </div>
       )}
 
+      {booking.status === 'cancelled' && (
+        <p className="mt-3 text-sm text-charcoal/70">
+          Cancelled by the guest{cancellation ? ` on ${formatDateTime(cancellation.cancelled_at, zone)}` : ''}.
+          {cancellation?.reason ? ` Reason: ${cancellation.reason}` : ''}
+        </p>
+      )}
+
+      {refund && (
+        <div className="mt-4 space-y-3">
+          <RefundStatus refund={refund} timeZone={zone} />
+          {(refund.status === 'requested' || refund.status === 'processing') && (
+            <>
+              {refundMode ? (
+                <div className="space-y-3">
+                  <label htmlFor={`refund-${refund.id}`} className="block text-sm font-medium">
+                    {refundMode === 'complete' ? 'Refund reference number' : 'Reason for declining'}
+                  </label>
+                  <input
+                    id={`refund-${refund.id}`}
+                    value={refundText}
+                    onChange={(event) => setRefundText(event.target.value)}
+                    maxLength={200}
+                    className="w-full rounded-xl border border-champagne bg-white/70 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-sage"
+                  />
+                  <div className="flex gap-2">
+                    <Button
+                      loading={busy}
+                      disabled={!refundText.trim()}
+                      onClick={() =>
+                        run(() =>
+                          refundMode === 'complete'
+                            ? processRefund(refund.id, 'completed', refundText)
+                            : processRefund(refund.id, 'declined', undefined, refundText),
+                        )
+                      }
+                    >
+                      {refundMode === 'complete' ? 'Mark refund sent' : 'Confirm decline'}
+                    </Button>
+                    <Button variant="secondary" onClick={() => setRefundMode(null)}>
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  {refund.status === 'requested' && (
+                    <Button variant="secondary" loading={busy} onClick={() => run(() => processRefund(refund.id, 'processing'))}>
+                      Start processing
+                    </Button>
+                  )}
+                  <Button onClick={() => setRefundMode('complete')}>Mark refund sent</Button>
+                  <Button variant="secondary" onClick={() => setRefundMode('decline')}>
+                    Decline refund
+                  </Button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      )}
+
       {error && (
         <div className="mt-4">
           <FormAlert>{error}</FormAlert>
+        </div>
+      )}
+
+      {booking.status === 'checked_in' && (
+        <div className="mt-4">
+          <Button loading={busy} onClick={() => run(() => checkOutBooking(booking.id))}>
+            Check out guest
+          </Button>
         </div>
       )}
 

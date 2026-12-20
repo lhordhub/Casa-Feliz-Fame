@@ -7,14 +7,16 @@ import { useAuth } from '../../context/useAuth'
 import { useAsync } from '../../hooks/useAsync'
 import { staffNav } from '../../lib/staffNav'
 import { fetchStaffBookings } from '../../services/paymentService'
+import { one } from '../../lib/relations'
 import type { StaffBooking } from '../../types/booking'
 
-type Filter = 'action' | 'pending' | 'payments' | 'all'
+type Filter = 'action' | 'pending' | 'payments' | 'refunds' | 'all'
 
 const FILTERS: { value: Filter; label: string }[] = [
   { value: 'action', label: 'Needs action' },
   { value: 'pending', label: 'Awaiting approval' },
   { value: 'payments', label: 'Payments to verify' },
+  { value: 'refunds', label: 'Refunds' },
   { value: 'all', label: 'All bookings' },
 ]
 
@@ -26,6 +28,15 @@ function needsPaymentReview(booking: StaffBooking) {
   return booking.payments.some((payment) => payment.status === 'submitted')
 }
 
+function needsRefund(booking: StaffBooking) {
+  const refund = one(booking.refund_requests)
+  return refund !== null && (refund.status === 'requested' || refund.status === 'processing')
+}
+
+function needsCheckout(booking: StaffBooking) {
+  return booking.status === 'checked_in'
+}
+
 function needsOnsite(booking: StaffBooking) {
   return booking.payment_method === 'onsite' && booking.status === 'approved' && booking.payment_status === 'unpaid'
 }
@@ -34,7 +45,8 @@ function matches(booking: StaffBooking, filter: Filter) {
   if (filter === 'all') return true
   if (filter === 'pending') return needsApproval(booking)
   if (filter === 'payments') return needsPaymentReview(booking)
-  return needsApproval(booking) || needsPaymentReview(booking) || needsOnsite(booking)
+  if (filter === 'refunds') return needsRefund(booking)
+  return needsApproval(booking) || needsPaymentReview(booking) || needsOnsite(booking) || needsRefund(booking) || needsCheckout(booking)
 }
 
 function List({ bookings, onChanged }: { bookings: StaffBooking[]; onChanged: () => void }) {
