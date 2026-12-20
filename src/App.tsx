@@ -12,6 +12,10 @@ import Welcome from './pages/guest/Welcome'
 import BookingPage from './pages/public/BookingPage'
 import HomePage from './pages/public/HomePage'
 import PropertyPage from './pages/public/PropertyPage'
+import StaffSettings from './pages/staff/StaffSettings'
+import Availability from './pages/superhost/Availability'
+import Cohosts from './pages/superhost/Cohosts'
+import PropertySettings from './pages/superhost/PropertySettings'
 import ScanCheckIn from './pages/staff/ScanCheckIn'
 import StaffBookings from './pages/staff/StaffBookings'
 import PaymentAccounts from './pages/superhost/PaymentAccounts'
@@ -135,6 +139,47 @@ export default function App() {
         element={
           <ProtectedRoute allowedRoles={['co_host', 'superhost']}>
             <ScanCheckIn />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/superhost/property"
+        element={
+          <ProtectedRoute allowedRoles={['superhost']}>
+            <PropertySettings />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/superhost/availability"
+        element={
+          <ProtectedRoute allowedRoles={['superhost']}>
+            <Availability />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/superhost/cohosts"
+        element={
+          <ProtectedRoute allowedRoles={['superhost']}>
+            <Cohosts />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/superhost/settings"
+        element={
+          <ProtectedRoute allowedRoles={['superhost']}>
+            <StaffSettings />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/cohost/settings"
+        element={
+          <ProtectedRoute allowedRoles={['co_host', 'superhost']}>
+            <StaffSettings />
           </ProtectedRoute>
         }
       />

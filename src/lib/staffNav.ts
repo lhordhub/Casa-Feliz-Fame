@@ -8,6 +8,14 @@ export function staffNav(role: Role): ShellNavItem[] {
     { to: `${base}/bookings`, label: 'Bookings and payments' },
     { to: `${base}/scan`, label: 'Scan check-in' },
   ]
-  if (role === 'superhost') items.push({ to: '/superhost/payment-accounts', label: 'Payment accounts' })
+  if (role === 'superhost') {
+    items.push(
+      { to: '/superhost/property', label: 'Property' },
+      { to: '/superhost/availability', label: 'Availability' },
+      { to: '/superhost/cohosts', label: 'Co-hosts' },
+      { to: '/superhost/payment-accounts', label: 'Payment accounts' },
+    )
+  }
+  items.push({ to: `${base}/settings`, label: 'Settings' })
   return items
 }
