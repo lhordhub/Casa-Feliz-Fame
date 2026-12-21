@@ -24,12 +24,28 @@ interface PropertyMapProps {
   route?: RouteResult | null
 }
 
-function pin(color: string, dot: string) {
+function pin(fill: string, dot: string, size: number) {
+  const ns = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(ns, 'svg')
+  svg.setAttribute('viewBox', '0 0 24 32')
+  svg.setAttribute('width', String(size))
+  svg.setAttribute('height', String(Math.round((size * 32) / 24)))
+  svg.setAttribute('aria-hidden', 'true')
+  svg.style.filter = 'drop-shadow(0 3px 3px rgba(0,0,0,0.3))'
+  svg.style.display = 'block'
+  const body = document.createElementNS(ns, 'path')
+  body.setAttribute('d', 'M12 1C5.9 1 1 5.9 1 12c0 8.2 9.6 17.6 10.1 18.1.5.5 1.3.5 1.8 0C13.4 29.6 23 20.2 23 12 23 5.9 18.1 1 12 1z')
+  body.setAttribute('fill', fill)
+  body.setAttribute('stroke', '#ffffff')
+  body.setAttribute('stroke-width', '1.5')
+  const hole = document.createElementNS(ns, 'circle')
+  hole.setAttribute('cx', '12')
+  hole.setAttribute('cy', '12')
+  hole.setAttribute('r', '4.5')
+  hole.setAttribute('fill', dot)
+  svg.append(body, hole)
   const element = document.createElement('div')
-  element.className = `flex h-10 w-10 items-center justify-center rounded-full border-2 border-white shadow-lg ${color}`
-  const inner = document.createElement('span')
-  inner.className = `block h-3 w-3 rounded-full ${dot}`
-  element.appendChild(inner)
+  element.appendChild(svg)
   return element
 }
 
@@ -112,7 +128,7 @@ export default function PropertyMap({
           setReady(true)
         })
 
-        new mapboxgl.Marker({ element: pin('bg-charcoal', 'bg-champagne') })
+        new mapboxgl.Marker({ element: pin('#343A36', '#D8C3A5', 40), anchor: 'bottom' })
           .setLngLat([longitude, latitude])
           .addTo(instance)
       })
@@ -147,7 +163,7 @@ export default function PropertyMap({
     originMarker.current = null
 
     if (origin) {
-      originMarker.current = new mapboxgl.Marker({ element: pin('bg-sage', 'bg-white') })
+      originMarker.current = new mapboxgl.Marker({ element: pin('#6F8A5B', '#ffffff', 32), anchor: 'bottom' })
         .setLngLat([origin.longitude, origin.latitude])
         .addTo(map)
     }
