@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabase'
+import { notify } from './emailService'
 import type { StaffBooking } from '../types/booking'
 import type { PaymentAccount } from '../types/payment'
 
@@ -64,6 +65,7 @@ export async function submitPaymentProof(
     p_proof_path: path,
   })
   if (error) throw new Error(friendly(error, 'Could not submit your payment. Please try again.'))
+  notify('host_payment_submitted', bookingId)
 }
 
 export async function fetchStaffBookings(): Promise<StaffBooking[]> {
@@ -78,23 +80,28 @@ export async function fetchStaffBookings(): Promise<StaffBooking[]> {
 export async function reviewBooking(bookingId: string, approve: boolean) {
   const { error } = await supabase.rpc('review_booking', { p_booking_id: bookingId, p_approve: approve })
   if (error) throw new Error(friendly(error, 'Could not update the booking. Please try again.'))
+  notify(approve ? 'booking_approved' : 'booking_rejected', bookingId)
 }
 
-export async function reviewPayment(paymentId: string, approve: boolean, reason?: string) {
+export async function reviewPayment(bookingId: string, paymentId: string, approve: boolean, reason?: string) {
   const { error } = await supabase.rpc('review_payment', {
     p_payment_id: paymentId,
     p_approve: approve,
     p_reason: reason ?? null,
   })
   if (error) throw new Error(friendly(error, 'Could not update the payment. Please try again.'))
+  if (approve) notify('payment_verified', bookingId)
+  else notify('payment_rejected', bookingId, paymentId)
 }
 
 export async function recordOnsitePayment(bookingId: string) {
   const { error } = await supabase.rpc('record_onsite_payment', { p_booking_id: bookingId })
   if (error) throw new Error(friendly(error, 'Could not record the payment. Please try again.'))
+  notify('payment_verified', bookingId)
 }
 
 export async function processRefund(
+  bookingId: string,
   refundId: string,
   status: 'processing' | 'completed' | 'declined',
   referenceNumber?: string,
@@ -107,6 +114,8 @@ export async function processRefund(
     p_notes: notes ?? null,
   })
   if (error) throw new Error(friendly(error, 'Could not update the refund. Please try again.'))
+  if (status === 'completed') notify('refund_completed', bookingId)
+  if (status === 'declined') notify('refund_declined', bookingId)
 }
 
 export interface AccountInput {

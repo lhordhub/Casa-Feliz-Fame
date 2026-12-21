@@ -186,3 +186,28 @@ export async function setCohostActive(id: string, active: boolean) {
   const { error } = await supabase.from('profiles').update({ is_active: active }).eq('id', id)
   if (error) throw new Error('Could not update the account. Please try again.')
 }
+
+export async function updateLocation(id: string, latitude: number | null, longitude: number | null) {
+  const { error } = await supabase.from('properties').update({ latitude, longitude }).eq('id', id)
+  if (error) throw new Error('Could not save the location. Please try again.')
+}
+
+export interface GeocodeResult {
+  label: string
+  latitude: number
+  longitude: number
+}
+
+export async function searchPlaces(query: string, token: string): Promise<GeocodeResult[]> {
+  const url = `https://api.mapbox.com/search/geocode/v6/forward?q=${encodeURIComponent(query)}&limit=5&country=ph&access_token=${token}`
+  const response = await fetch(url)
+  if (!response.ok) throw new Error('Search is unavailable right now. Place the pin on the map or enter coordinates.')
+  const body = (await response.json()) as {
+    features?: { geometry: { coordinates: [number, number] }; properties: { full_address?: string; name?: string } }[]
+  }
+  return (body.features ?? []).map((feature) => ({
+    label: feature.properties.full_address ?? feature.properties.name ?? 'Unnamed place',
+    longitude: feature.geometry.coordinates[0],
+    latitude: feature.geometry.coordinates[1],
+  }))
+}

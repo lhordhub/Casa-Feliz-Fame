@@ -119,7 +119,7 @@ export default function StaffBookingCard({
                 <Button
                   loading={busy}
                   disabled={!reason.trim()}
-                  onClick={() => run(() => reviewPayment(submitted.id, false, reason))}
+                  onClick={() => run(() => reviewPayment(booking.id, submitted.id, false, reason))}
                 >
                   Confirm rejection
                 </Button>
@@ -130,7 +130,7 @@ export default function StaffBookingCard({
             </div>
           ) : (
             <div className="mt-3 flex flex-wrap gap-2">
-              <Button loading={busy} onClick={() => run(() => reviewPayment(submitted.id, true))}>
+              <Button loading={busy} onClick={() => run(() => reviewPayment(booking.id, submitted.id, true))}>
                 <Check className="h-4 w-4" aria-hidden="true" />
                 Verify payment
               </Button>
@@ -174,8 +174,8 @@ export default function StaffBookingCard({
                       onClick={() =>
                         run(() =>
                           refundMode === 'complete'
-                            ? processRefund(refund.id, 'completed', refundText)
-                            : processRefund(refund.id, 'declined', undefined, refundText),
+                            ? processRefund(booking.id, refund.id, 'completed', refundText)
+                            : processRefund(booking.id, refund.id, 'declined', undefined, refundText),
                         )
                       }
                     >
@@ -189,7 +189,7 @@ export default function StaffBookingCard({
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {refund.status === 'requested' && (
-                    <Button variant="secondary" loading={busy} onClick={() => run(() => processRefund(refund.id, 'processing'))}>
+                    <Button variant="secondary" loading={busy} onClick={() => run(() => processRefund(booking.id, refund.id, 'processing'))}>
                       Start processing
                     </Button>
                   )}

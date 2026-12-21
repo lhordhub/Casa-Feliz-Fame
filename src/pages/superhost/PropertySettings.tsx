@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import AmenitiesEditor from '../../components/admin/AmenitiesEditor'
+import LocationEditor from '../../components/admin/LocationEditor'
 import PhotosEditor from '../../components/admin/PhotosEditor'
 import PropertyDetailsForm from '../../components/admin/PropertyDetailsForm'
 import DashboardShell from '../../components/DashboardShell'
@@ -8,10 +9,11 @@ import { useAsync } from '../../hooks/useAsync'
 import { staffNav } from '../../lib/staffNav'
 import { fetchProperty } from '../../services/adminService'
 
-type Tab = 'details' | 'amenities' | 'photos'
+type Tab = 'details' | 'location' | 'amenities' | 'photos'
 
 const TABS: { value: Tab; label: string }[] = [
   { value: 'details', label: 'Details' },
+  { value: 'location', label: 'Location' },
   { value: 'amenities', label: 'Amenities' },
   { value: 'photos', label: 'Photos' },
 ]
@@ -24,7 +26,7 @@ export default function PropertySettings() {
 
   return (
     <DashboardShell title="Property" nav={staffNav('superhost')}>
-      <div role="tablist" aria-label="Property sections" className="mb-8 flex gap-2">
+      <div role="tablist" aria-label="Property sections" className="mb-8 flex flex-wrap gap-2">
         {TABS.map(({ value, label }) => (
           <button
             key={value}
@@ -44,7 +46,10 @@ export default function PropertySettings() {
       {state.status === 'loading' && <p className="text-sm text-charcoal/60" role="status">Loading property...</p>}
       {state.status === 'error' && <div className="max-w-lg"><FormAlert>{state.message}</FormAlert></div>}
       {state.status === 'ready' && tab === 'details' && (
-        <PropertyDetailsForm key={state.data.version} property={state.data.property} onSaved={() => setVersion((value) => value + 1)} />
+        <PropertyDetailsForm property={state.data.property} onSaved={() => setVersion((value) => value + 1)} />
+      )}
+      {state.status === 'ready' && tab === 'location' && (
+        <LocationEditor property={state.data.property} onSaved={() => setVersion((value) => value + 1)} />
       )}
       {state.status === 'ready' && tab === 'amenities' && <AmenitiesEditor propertyId={state.data.property.id} />}
       {state.status === 'ready' && tab === 'photos' && <PhotosEditor propertyId={state.data.property.id} />}

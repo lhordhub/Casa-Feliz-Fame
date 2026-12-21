@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabase'
+import { notify } from './emailService'
 import type { Booking, PaymentMethod, Quote } from '../types/booking'
 
 const BOOKING_COLUMNS =
@@ -48,6 +49,8 @@ export async function createBooking(
   }
 
   const row = Array.isArray(data) ? data[0] : data
+  notify('booking_received', row.id as string)
+  notify('host_new_booking', row.id as string)
   return { id: row.id as string, reference: row.reference as string }
 }
 
@@ -100,4 +103,8 @@ export async function cancelBooking(
       known.includes(error.code) ? error.message : 'We could not cancel your booking. Please try again.',
     )
   }
+
+  notify('booking_cancelled', bookingId)
+  notify('host_booking_cancelled', bookingId)
+  if (refund) notify('refund_requested', bookingId)
 }
