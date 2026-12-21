@@ -179,7 +179,7 @@ export default function PropertyMap({
         ref={container}
         role="region"
         aria-label={`Map showing ${address || 'the property location'}`}
-        className="absolute inset-0"
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
       />
       <div className="absolute left-3 top-3 z-10 flex overflow-hidden rounded-xl border border-champagne bg-white text-xs font-medium shadow-sm">
         {(['streets', 'satellite'] as const).map((key) => (
