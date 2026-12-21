@@ -51,7 +51,7 @@ export default function LocationPicker({
         const start: [number, number] = startLat !== null && startLng !== null ? [startLng, startLat] : DEFAULT_CENTER
         const map = new mapboxgl.Map({
           container: container.current,
-          style: 'mapbox://styles/mapbox/light-v11',
+          style: 'mapbox://styles/mapbox/streets-v12',
           center: start,
           zoom: startLat !== null ? 15 : 9,
         })

@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "lint": "oxlint --ignore-pattern tests",
+    "preview": "vite preview",
+    "test:email": "node --experimental-strip-types tests/unit/email_core.test.mjs"
   },
   "dependencies": {
     "@simplewebauthn/browser": "^14.2.0",

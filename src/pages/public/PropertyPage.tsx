@@ -9,7 +9,7 @@ import PhotoSlot from '../../components/property/PhotoSlot'
 import PricingCard from '../../components/property/PricingCard'
 import { PropertyError, PropertyLoading } from '../../components/property/PropertyPageState'
 import PropertyFacts from '../../components/property/PropertyFacts'
-import PropertyMap from '../../components/property/PropertyMap'
+import PropertyLocation from '../../components/property/PropertyLocation'
 import ReviewsSection from '../../components/property/ReviewsSection'
 import SectionHeading from '../../components/property/SectionHeading'
 import { usePropertyData } from '../../hooks/usePropertyData'
@@ -165,11 +165,10 @@ export default function PropertyPage() {
 
             <section>
               <SectionHeading title="Location" />
-              <PropertyMap
+              <PropertyLocation
                 latitude={property.latitude}
                 longitude={property.longitude}
                 address={property.address}
-                className="h-80"
               />
               {(property.contact_email || property.contact_phone) && (
                 <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-charcoal/75">
