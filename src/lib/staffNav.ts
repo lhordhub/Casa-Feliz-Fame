@@ -10,6 +10,8 @@ export function staffNav(role: Role): ShellNavItem[] {
   ]
   if (role === 'superhost') {
     items.push(
+      { to: '/superhost/revenue', label: 'Revenue' },
+      { to: '/superhost/reviews', label: 'Reviews' },
       { to: '/superhost/property', label: 'Property' },
       { to: '/superhost/availability', label: 'Availability' },
       { to: '/superhost/cohosts', label: 'Co-hosts' },

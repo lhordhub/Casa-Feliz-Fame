@@ -3,7 +3,7 @@ import { notify } from './emailService'
 import type { Booking, PaymentMethod, Quote } from '../types/booking'
 
 const BOOKING_COLUMNS =
-  'id, reference, check_in, check_out, guest_count, nights, price_per_night, cleaning_fee, service_fee, total_amount, payment_method, payment_status, status, created_at, approved_at, checked_in_at, checked_out_at, properties(name, timezone, checkin_time, checkout_time), payments(id, method, amount, provider, reference_number, proof_path, status, submitted_at, reviewed_at, rejection_reason), cancellation_records(cancelled_at, reason, was_paid), refund_requests(id, amount, refund_provider, account_name, account_number, status, requested_at, processed_at, reference_number, notes), booking_qr_tokens(token, used_at, revoked_at)'
+  'id, reference, check_in, check_out, guest_count, nights, price_per_night, cleaning_fee, service_fee, total_amount, payment_method, payment_status, status, created_at, approved_at, checked_in_at, checked_out_at, properties(name, timezone, checkin_time, checkout_time), payments(id, method, amount, provider, reference_number, proof_path, status, submitted_at, reviewed_at, rejection_reason), cancellation_records(cancelled_at, reason, was_paid), refund_requests(id, amount, refund_provider, account_name, account_number, status, requested_at, processed_at, reference_number, notes), booking_qr_tokens(token, used_at, revoked_at), reviews(rating, comment, created_at)'
 
 export async function fetchQuote(checkIn: string, checkOut: string, guests: number): Promise<Quote> {
   const { data, error } = await supabase.rpc('get_booking_quote', {

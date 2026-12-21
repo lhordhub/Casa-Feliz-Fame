@@ -15,6 +15,8 @@ import PropertyPage from './pages/public/PropertyPage'
 import StaffSettings from './pages/staff/StaffSettings'
 import Availability from './pages/superhost/Availability'
 import Cohosts from './pages/superhost/Cohosts'
+import Revenue from './pages/superhost/Revenue'
+import Reviews from './pages/superhost/Reviews'
 import Emails from './pages/superhost/Emails'
 import PropertySettings from './pages/superhost/PropertySettings'
 import ScanCheckIn from './pages/staff/ScanCheckIn'
@@ -190,6 +192,23 @@ export default function App() {
         element={
           <ProtectedRoute allowedRoles={['superhost']}>
             <Emails />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/superhost/revenue"
+        element={
+          <ProtectedRoute allowedRoles={['superhost']}>
+            <Revenue />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/superhost/reviews"
+        element={
+          <ProtectedRoute allowedRoles={['superhost']}>
+            <Reviews />
           </ProtectedRoute>
         }
       />

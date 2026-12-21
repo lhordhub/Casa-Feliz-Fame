@@ -39,6 +39,12 @@ export interface QrToken {
   revoked_at: string | null
 }
 
+export interface BookingReview {
+  rating: number
+  comment: string | null
+  created_at: string
+}
+
 export interface Quote {
   nights: number
   price_per_night: number
@@ -79,6 +85,7 @@ export interface Booking {
   cancellation_records?: CancellationRecord | CancellationRecord[] | null
   refund_requests?: RefundRequest | RefundRequest[] | null
   booking_qr_tokens?: QrToken | QrToken[] | null
+  reviews?: BookingReview | BookingReview[] | null
 }
 
 export interface GuestContact {
