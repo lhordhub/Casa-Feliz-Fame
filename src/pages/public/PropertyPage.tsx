@@ -6,6 +6,7 @@ import AmenityList from '../../components/property/AmenityList'
 import AvailabilityCalendar from '../../components/property/AvailabilityCalendar'
 import PhotoGrid from '../../components/property/PhotoGrid'
 import PhotoSlot from '../../components/property/PhotoSlot'
+import RoomCarousel from '../../components/property/RoomCarousel'
 import PricingCard from '../../components/property/PricingCard'
 import { PropertyError, PropertyLoading } from '../../components/property/PropertyPageState'
 import PropertyFacts from '../../components/property/PropertyFacts'
@@ -95,7 +96,7 @@ export default function PropertyPage() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {rooms.map(({ category, label }) => (
                   <figure key={category}>
-                    <PhotoSlot image={imagesOf(images, category)[0]} category={category} label={label} />
+                    <RoomCarousel images={imagesOf(images, category)} category={category} label={label} />
                     <figcaption className="mt-2 text-sm font-medium">{label}</figcaption>
                   </figure>
                 ))}

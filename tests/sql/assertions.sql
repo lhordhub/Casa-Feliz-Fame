@@ -86,6 +86,10 @@ select t.expect_error('direct insert into bookings denied', $q$insert into booki
 select t.expect_blocked('direct update of booking total denied', $q$update bookings set total_amount = 1$q$);
 select t.expect_blocked('direct update of booking status denied', $q$update bookings set status = 'approved'$q$);
 select t.expect_blocked('direct delete of booking denied', $q$delete from bookings$q$);
+select t.expect_ok('guest can set own avatar path', $q$update profiles set avatar_path = auth.uid()::text || '/1.jpg' where id = auth.uid()$q$);
+select t.expect_error('avatar path must be in own folder', $q$update profiles set avatar_path = '00000000-0000-0000-0000-0000000000b1/1.jpg' where id = auth.uid()$q$);
+select t.expect_ok('guest can upload avatar into own folder', $q$insert into storage.objects (bucket_id, name, owner) values ('avatars', auth.uid()::text || '/1.jpg', auth.uid())$q$);
+select t.expect_error('guest cannot upload avatar into another folder', $q$insert into storage.objects (bucket_id, name, owner) values ('avatars', '00000000-0000-0000-0000-0000000000b1/x.jpg', auth.uid())$q$);
 select t.expect_error('guest cannot escalate own role', $q$update profiles set role = 'superhost' where id = auth.uid()$q$);
 reset role;
 
@@ -112,6 +116,7 @@ select t.expect_error('guest cannot hide reviews', $q$select set_review_hidden('
 select t.expect_error('guest cannot check in', $q$select check_in_with_token('00000000-0000-0000-0000-000000000001')$q$);
 select t.expect_error('guest cannot preview check-in', $q$select preview_checkin('00000000-0000-0000-0000-000000000001')$q$);
 select t.expect_blocked('guest cannot update property', $q$update properties set price_per_night = 1$q$);
+select t.expect_blocked('guest cannot edit footer links', $q$update properties set social_links = '{"facebook":"https://x.com"}'$q$);
 select t.expect_error('guest cannot write payment accounts', $q$insert into payment_accounts (provider, account_name, account_number) values ('x','y','z')$q$);
 select t.expect_error('guest cannot call notify_user', $q$select notify_user(auth.uid(), 'a', 'b', null)$q$);
 select t.expect_error('guest cannot call notify_staff', $q$select notify_staff('a', 'b', null)$q$);
@@ -150,6 +155,8 @@ select t.as_user('00000000-0000-0000-0000-0000000000b1', 'authenticated');
 select t.expect_count('superhost sees all bookings', 'select 1 from bookings', 2);
 select t.expect_ok('superhost can approve booking', format($q$select review_booking(%L, true)$q$, :'g1b'));
 select t.expect_error('superhost cannot verify payment that was never submitted', format($q$select review_payment(%L, true, null)$q$, :'g1b'));
+select t.expect_ok('superhost can save footer links', $q$update properties set social_links = '{"facebook":"https://facebook.com/cf"}'$q$);
+select t.expect_error('social_links must be an object', $q$update properties set social_links = '[1]'$q$);
 select t.expect_ok('superhost can add co-host by email', $q$select add_cohost('guest2@x.com')$q$);
 select t.expect_ok('superhost can remove co-host', $q$select remove_cohost('00000000-0000-0000-0000-0000000000a2')$q$);
 select t.expect_error('superhost cannot remove self', $q$select remove_cohost('00000000-0000-0000-0000-0000000000b1')$q$);

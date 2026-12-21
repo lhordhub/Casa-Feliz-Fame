@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import AmenitiesEditor from '../../components/admin/AmenitiesEditor'
 import LocationEditor from '../../components/admin/LocationEditor'
+import ContactLinksEditor from '../../components/admin/ContactLinksEditor'
 import PhotosEditor from '../../components/admin/PhotosEditor'
 import PropertyDetailsForm from '../../components/admin/PropertyDetailsForm'
 import DashboardShell from '../../components/DashboardShell'
@@ -9,13 +10,14 @@ import { useAsync } from '../../hooks/useAsync'
 import { staffNav } from '../../lib/staffNav'
 import { fetchProperty } from '../../services/adminService'
 
-type Tab = 'details' | 'location' | 'amenities' | 'photos'
+type Tab = 'details' | 'location' | 'amenities' | 'photos' | 'contact'
 
 const TABS: { value: Tab; label: string }[] = [
   { value: 'details', label: 'Details' },
   { value: 'location', label: 'Location' },
   { value: 'amenities', label: 'Amenities' },
   { value: 'photos', label: 'Photos' },
+  { value: 'contact', label: 'Contact & links' },
 ]
 
 export default function PropertySettings() {
@@ -52,6 +54,9 @@ export default function PropertySettings() {
         <LocationEditor property={state.data.property} onSaved={() => setVersion((value) => value + 1)} />
       )}
       {state.status === 'ready' && tab === 'amenities' && <AmenitiesEditor propertyId={state.data.property.id} />}
+      {state.status === 'ready' && tab === 'contact' && (
+        <ContactLinksEditor property={state.data.property} onSaved={() => setVersion((value) => value + 1)} />
+      )}
       {state.status === 'ready' && tab === 'photos' && <PhotosEditor propertyId={state.data.property.id} />}
     </DashboardShell>
   )

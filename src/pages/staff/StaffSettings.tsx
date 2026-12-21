@@ -1,3 +1,4 @@
+import AvatarCard from '../../components/AvatarCard'
 import DashboardShell from '../../components/DashboardShell'
 import PasskeyCard from '../../components/PasskeyCard'
 import SignInDetailsCard from '../../components/SignInDetailsCard'
@@ -11,6 +12,7 @@ export default function StaffSettings() {
     <DashboardShell title="Settings" nav={staffNav(profile?.role ?? 'co_host')}>
       <p className="mb-6 text-sm text-charcoal/70">Signed in as {profile?.email}</p>
       <div className="space-y-6">
+        <AvatarCard />
         <SignInDetailsCard />
         <PasskeyCard />
       </div>

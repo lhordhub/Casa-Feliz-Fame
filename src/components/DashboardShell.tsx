@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import { roleLabel } from '../lib/roles'
+import Avatar from './Avatar'
 import BrandLogo from './BrandLogo'
 import NotificationBell from './notifications/NotificationBell'
 import Button from './ui/Button'
@@ -31,6 +32,7 @@ export default function DashboardShell({
           <BrandLogo />
           <div className="flex items-center gap-3">
             <NotificationBell />
+            <Avatar subject={profile} size={36} />
             <div className="hidden text-right sm:block">
               <p className="text-sm font-medium">{profile?.full_name ?? profile?.email}</p>
               <p className="text-xs text-charcoal/60">{profile ? roleLabel(profile.role) : ''}</p>

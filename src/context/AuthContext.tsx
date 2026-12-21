@@ -6,7 +6,8 @@ import { supabase } from '../lib/supabase'
 import type { Profile } from '../types/auth'
 import { AuthContext } from './auth-context'
 
-const PROFILE_COLUMNS = 'id, email, username, full_name, phone, role, is_active'
+const BASE_COLUMNS = 'id, email, username, full_name, phone, role, is_active'
+const PROFILE_COLUMNS = `${BASE_COLUMNS}, avatar_path`
 
 interface ProfileState {
   userId: string
@@ -22,10 +23,13 @@ interface ProfileResult {
 }
 
 async function fetchProfile(id: string): Promise<ProfileResult> {
-  const [profileResult, passkeyResult] = await Promise.all([
+  const [fullProfile, passkeyResult] = await Promise.all([
     supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', id).maybeSingle(),
     supabase.from('passkeys').select('id', { count: 'exact', head: true }),
   ])
+  const profileResult = fullProfile.error
+    ? await supabase.from('profiles').select(BASE_COLUMNS).eq('id', id).maybeSingle()
+    : fullProfile
 
   if (profileResult.error) {
     return {

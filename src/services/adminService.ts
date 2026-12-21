@@ -26,8 +26,6 @@ export interface PropertyValues {
   checkout_instructions: string
   checkin_time: string
   checkout_time: string
-  contact_email: string | null
-  contact_phone: string | null
 }
 
 export async function fetchProperty(): Promise<Property> {
@@ -39,6 +37,17 @@ export async function fetchProperty(): Promise<Property> {
 export async function updateProperty(id: string, values: PropertyValues) {
   const { error } = await supabase.from('properties').update(values).eq('id', id)
   if (error) throw new Error('Could not save the property. Check the values and try again.')
+}
+
+export interface ContactValues {
+  contact_email: string | null
+  contact_phone: string | null
+  social_links: Record<string, string>
+}
+
+export async function updateContactLinks(id: string, values: ContactValues) {
+  const { error } = await supabase.from('properties').update(values).eq('id', id)
+  if (error) throw new Error('Could not save the contact details. Make sure the latest database update was run, then try again.')
 }
 
 export async function fetchAmenityCatalog(propertyId: string) {

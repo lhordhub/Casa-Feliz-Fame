@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import AvatarCard from '../../components/AvatarCard'
 import DashboardShell from '../../components/DashboardShell'
 import PasskeyCard from '../../components/PasskeyCard'
 import SignInDetailsCard from '../../components/SignInDetailsCard'
@@ -70,6 +71,7 @@ export default function GuestProfile() {
   return (
     <DashboardShell title="Profile" nav={GUEST_NAV}>
       <div className="space-y-6">
+        <AvatarCard />
         <PersonalInfoCard />
         <SignInDetailsCard />
         <PasskeyCard />

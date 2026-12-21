@@ -29,6 +29,7 @@ export interface Property {
   checkout_time: string
   contact_email: string | null
   contact_phone: string | null
+  social_links?: Record<string, string> | null
 }
 
 export interface PropertyImage {

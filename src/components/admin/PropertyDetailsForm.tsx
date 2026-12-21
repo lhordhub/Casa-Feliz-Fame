@@ -34,8 +34,6 @@ export default function PropertyDetailsForm({ property, onSaved }: { property: P
     checkout_instructions: property.checkout_instructions,
     checkin_time: property.checkin_time.slice(0, 5),
     checkout_time: property.checkout_time.slice(0, 5),
-    contact_email: property.contact_email ?? '',
-    contact_phone: property.contact_phone ?? '',
   })
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<{ tone: 'success' | 'error'; text: string } | null>(null)
@@ -89,8 +87,6 @@ export default function PropertyDetailsForm({ property, onSaved }: { property: P
         checkout_instructions: form.checkout_instructions.trim(),
         checkin_time: form.checkin_time,
         checkout_time: form.checkout_time,
-        contact_email: form.contact_email.trim() || null,
-        contact_phone: form.contact_phone.trim() || null,
       })
       setMessage({ tone: 'success', text: 'Property saved. The public website now shows these details.' })
       onSaved()
@@ -142,14 +138,6 @@ export default function PropertyDetailsForm({ property, onSaved }: { property: P
         <TextArea label="House rules" value={form.house_rules} onChange={set('house_rules')} />
         <TextArea label="Check-in instructions" value={form.checkin_instructions} onChange={set('checkin_instructions')} />
         <TextArea label="Check-out instructions" value={form.checkout_instructions} onChange={set('checkout_instructions')} />
-      </section>
-
-      <section className="space-y-4">
-        <h2 className="font-display text-2xl font-semibold">Contact</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <TextField label="Contact email" type="email" value={form.contact_email} onChange={set('contact_email')} />
-          <TextField label="Contact phone" type="tel" value={form.contact_phone} onChange={set('contact_phone')} />
-        </div>
       </section>
 
       <Button type="submit" loading={busy}>

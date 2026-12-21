@@ -16,8 +16,10 @@ Run these files, in this order, each one once:
 7. `007_qr_checkin.sql`
 8. `008_cohost_management.sql`
 9. `009_reviews_notifications.sql`
+10. `010_social_links.sql`
+11. `011_avatars.sql`
 
-Check afterwards: Table Editor lists `bookings`, `payments`, `notifications`, `reviews`. Storage has `property-images` (public), `payment-qr` and `payment-proofs` (private).
+Check afterwards: Table Editor lists `bookings`, `payments`, `notifications`, `reviews`; `properties` has a `social_links` column. Storage has `property-images` (public), `avatars` (public), `payment-qr` and `payment-proofs` (private).
 
 ## 2. Authentication
 
@@ -98,12 +100,13 @@ Removing a user: Supabase, Authentication, Users, delete. Their profile is remov
 2. Property, Location: set the pin.
 3. Property, Amenities and Photos: tick amenities, upload photos (the first is the main photo).
 4. Payment accounts: add accounts and their QR images.
-5. Emails: send yourself a test email.
-6. Availability: block any dates the property is not offered.
+5. Property, Contact & links: contact email and phone, plus Facebook, Instagram and other links for the footer.
+6. Emails: send yourself a test email.
+7. Availability: block any dates the property is not offered.
 
 ## 9. Go-live checklist
 
-- [ ] Migrations 001 to 009 ran without errors
+- [ ] Migrations 001 to 011 ran without errors
 - [ ] Google sign-in works on the Vercel URL
 - [ ] Passkey registration and login work on a phone
 - [ ] Three functions deployed, secrets listed
