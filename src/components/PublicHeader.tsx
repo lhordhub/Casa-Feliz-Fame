@@ -6,7 +6,7 @@ import { homePathFor } from '../lib/roles'
 import BrandLogo from './BrandLogo'
 
 const pill =
-  'rounded-xl px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
+  'rounded-xl px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage'
 const primary = `${pill} bg-charcoal text-ivory hover:bg-charcoal/90`
 const quiet = `${pill} hover:bg-eucalyptus/50`
 
@@ -48,8 +48,8 @@ export default function PublicHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-champagne/60 bg-ivory/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <BrandLogo />
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
+        <BrandLogo compact />
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
           {links}
@@ -63,7 +63,7 @@ export default function PublicHeader() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          className="flex h-11 w-11 items-center justify-center rounded-xl border border-champagne transition-colors hover:bg-champagne/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-champagne transition-colors hover:bg-champagne/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage md:hidden"
         >
           {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>

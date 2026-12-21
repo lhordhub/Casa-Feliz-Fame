@@ -77,7 +77,7 @@ export default function NotificationBell() {
         }}
         aria-label={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'}
         aria-expanded={open}
-        className="relative flex h-10 w-10 items-center justify-center rounded-full border border-champagne transition-colors hover:bg-champagne/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+        className="relative flex h-9 w-9 items-center justify-center rounded-full border border-champagne transition-colors hover:bg-champagne/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
       >
         <Bell className="h-4 w-4" aria-hidden="true" />
         {unread > 0 && (
@@ -91,7 +91,7 @@ export default function NotificationBell() {
         <div
           role="dialog"
           aria-label="Notifications"
-          className="fixed inset-x-4 top-16 z-30 sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80 rounded-2xl border border-champagne bg-white shadow-lg"
+          className="fixed inset-x-4 top-12 z-30 sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80 rounded-2xl border border-champagne bg-white shadow-lg"
         >
           <div className="flex items-center justify-between border-b border-champagne/60 px-4 py-3">
             <p className="text-sm font-semibold">Notifications</p>

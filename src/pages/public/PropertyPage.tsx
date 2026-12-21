@@ -164,7 +164,7 @@ export default function PropertyPage() {
               </div>
             </section>
 
-            <section>
+            <section id="location" className="scroll-mt-20">
               <SectionHeading title="Location" />
               <PropertyLocation
                 latitude={property.latitude}
