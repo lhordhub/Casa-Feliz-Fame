@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import AvatarCard from '../../components/AvatarCard'
 import DashboardShell from '../../components/DashboardShell'
+import GoogleAccountsCard from '../../components/GoogleAccountsCard'
 import PasskeyCard from '../../components/PasskeyCard'
 import SignInDetailsCard from '../../components/SignInDetailsCard'
 import Button from '../../components/ui/Button'
@@ -74,6 +75,7 @@ export default function GuestProfile() {
         <AvatarCard />
         <PersonalInfoCard />
         <SignInDetailsCard />
+        <GoogleAccountsCard />
         <PasskeyCard />
       </div>
     </DashboardShell>

@@ -1,5 +1,6 @@
 import AvatarCard from '../../components/AvatarCard'
 import DashboardShell from '../../components/DashboardShell'
+import GoogleAccountsCard from '../../components/GoogleAccountsCard'
 import PasskeyCard from '../../components/PasskeyCard'
 import SignInDetailsCard from '../../components/SignInDetailsCard'
 import { useAuth } from '../../context/useAuth'
@@ -14,6 +15,7 @@ export default function StaffSettings() {
       <div className="space-y-6">
         <AvatarCard />
         <SignInDetailsCard />
+        <GoogleAccountsCard />
         <PasskeyCard />
       </div>
     </DashboardShell>

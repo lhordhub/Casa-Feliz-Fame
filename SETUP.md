@@ -25,6 +25,7 @@ Check afterwards: Table Editor lists `bookings`, `payments`, `notifications`, `r
 
 Supabase, Authentication:
 - **Providers**: Google enabled with your Google client ID and secret.
+- **Sign In / Providers**: turn on **Allow manual linking**. Without it, the Link Google account button on the Profile and Settings pages will not work.
 - **URL Configuration**: Site URL `https://casa-feliz-fame.vercel.app`. Redirect URLs: `https://casa-feliz-fame.vercel.app/**` and `http://localhost:5173/**`.
 - Google Cloud Console, OAuth client, Authorized redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback`.
 
@@ -123,6 +124,7 @@ Removing a user: Supabase, Authentication, Users, delete. Their profile is remov
 |---|---|
 | Passkey: "Unexpected registration response origin" | `RP_ORIGIN` was split by PowerShell. Re-set it with the whole `NAME=value` in quotes. |
 | Google login returns to the login page | Check redirect URLs in section 2. |
+| "Linking Google accounts is not available" | Turn on Allow manual linking in Supabase, Authentication, Sign In / Providers. |
 | Pages blank after deploy | Vercel environment variables missing, then redeploy. |
 | Map shows a fallback panel | `VITE_MAPBOX_TOKEN` missing or invalid. |
 | No emails | `npx supabase functions logs send-email`, confirm the app password and secrets. Check spam. |
