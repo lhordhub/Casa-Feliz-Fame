@@ -102,8 +102,7 @@ Removing a user: Supabase, Authentication, Users, delete. Their profile is remov
 3. Property, Amenities and Photos: tick amenities, upload photos (the first is the main photo).
 4. Payment accounts: add accounts and their QR images.
 5. Property, Contact & links: contact email and phone, plus Facebook, Instagram and other links for the footer.
-6. Emails: send yourself a test email.
-7. Availability: block any dates the property is not offered.
+6. Availability: block any dates the property is not offered.
 
 ## 9. Go-live checklist
 

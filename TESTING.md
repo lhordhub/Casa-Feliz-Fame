@@ -74,7 +74,7 @@ Mark each item as you go. Use two phones or a phone and a laptop so you have two
 - [ ] Staff are notified of new bookings, payment proofs and cancellations. The guest is notified of approvals and refunds.
 
 ### H. Emails (after deploying send-email and setting the Gmail secrets)
-- [ ] Superhost, Emails page: send a test email to yourself.
+- [ ] Make a booking with your own guest account: the confirmation email arrives (check spam too).
 - [ ] A new booking, approval, payment verified, cancellation and refund each produce an email.
 - [ ] Repeating an action does not send a duplicate (the log shows sent once).
 - [ ] Check spam if nothing arrives.
