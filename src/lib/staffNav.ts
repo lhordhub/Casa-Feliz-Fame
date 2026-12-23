@@ -16,7 +16,6 @@ export function staffNav(role: Role): ShellNavItem[] {
       { to: '/superhost/availability', label: 'Availability' },
       { to: '/superhost/cohosts', label: 'Co-hosts' },
       { to: '/superhost/payment-accounts', label: 'Payment accounts' },
-      { to: '/superhost/emails', label: 'Emails' },
     )
   }
   items.push({ to: `${base}/settings`, label: 'Settings' })
