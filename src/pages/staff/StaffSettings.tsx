@@ -11,6 +11,7 @@ export default function StaffSettings() {
 
   return (
     <DashboardShell title="Settings" nav={staffNav(profile?.role ?? 'co_host')}>
+      <p className="mb-6 text-sm text-charcoal/70">Signed in as {profile?.email}</p>
       <div className="space-y-6">
         <AvatarCard />
         <SignInDetailsCard />

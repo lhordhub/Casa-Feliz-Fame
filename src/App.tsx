@@ -17,6 +17,7 @@ import Availability from './pages/superhost/Availability'
 import Cohosts from './pages/superhost/Cohosts'
 import Revenue from './pages/superhost/Revenue'
 import Reviews from './pages/superhost/Reviews'
+import Emails from './pages/superhost/Emails'
 import PropertySettings from './pages/superhost/PropertySettings'
 import ScanCheckIn from './pages/staff/ScanCheckIn'
 import StaffBookings from './pages/staff/StaffBookings'
@@ -182,6 +183,15 @@ export default function App() {
         element={
           <ProtectedRoute allowedRoles={['co_host', 'superhost']}>
             <StaffSettings />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/superhost/emails"
+        element={
+          <ProtectedRoute allowedRoles={['superhost']}>
+            <Emails />
           </ProtectedRoute>
         }
       />
